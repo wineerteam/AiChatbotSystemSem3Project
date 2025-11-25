@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.aichatbot.controller.AdminDashboardController">
+    <top>
+        <Label text="Admin Dashboard" style="-fx-font-size: 24px; -fx-padding: 15;" />
+    </top>
+    <center>
+        <WebView fx:id="chartWebView" />
+    </center>
+</BorderPane>

@@ -1,0 +1,178 @@
+/* style.css – Global design system */
+
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --font-family: 'Inter', sans-serif;
+  --color-primary: hsl(210, 80%, 55%);
+  --color-primary-dark: hsl(210, 80%, 45%);
+  --color-bg: hsl(210, 30%, 10%);
+  --color-bg-light: hsl(210, 30%, 15%);
+  --color-surface: hsla(0, 0%, 100%, 0.08);
+  --color-text: hsl(0, 0%, 95%);
+  --color-muted: hsl(0, 0%, 70%);
+  --radius: 12px;
+  --transition: 0.3s ease;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --color-bg: hsl(210, 30%, 95%);
+    --color-bg-light: hsl(210, 30%, 90%);
+    --color-surface: hsla(0, 0%, 0%, 0.04);
+    --color-text: hsl(210, 10%, 10%);
+    --color-muted: hsl(210, 10%, 40%);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+a:hover {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+/* Glassmorphism card */
+.card {
+  background: var(--color-surface);
+  backdrop-filter: blur(12px);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+  transition: var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  background: var(--color-primary);
+  color: #fff;
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.btn:hover {
+  background: var(--color-primary-dark);
+}
+
+/* Form elements */
+input, textarea, select {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  margin-top: 0.4rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--color-muted);
+  border-radius: var(--radius);
+  background: var(--color-bg-light);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  transition: var(--transition);
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px hsla(210,80%,55%,0.2);
+}
+
+/* Header */
+header {
+  background: var(--color-bg-light);
+  padding: 1rem 0;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+header .logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* Footer */
+footer {
+  margin-top: auto;
+  background: var(--color-bg-light);
+  text-align: center;
+  padding: 1rem 0;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+/* Chat UI */
+.chat-window {
+  max-height: 60vh;
+  overflow-y: auto;
+  margin-bottom: 1rem;
+}
+
+.message {
+  margin: 0.5rem 0;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius);
+  max-width: 80%;
+}
+
+.message.user {
+  background: var(--color-primary);
+  color: #fff;
+  align-self: flex-end;
+}
+
+.message.bot {
+  background: var(--color-surface);
+  color: var(--color-text);
+  align-self: flex-start;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.message {
+  animation: fadeIn var(--transition) both;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container { width: 95%; }
+  header .logo { font-size: 1.5rem; }
+}

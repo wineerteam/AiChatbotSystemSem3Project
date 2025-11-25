@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<StackPane fx:id="rootPane" xmlns:fx="http://javafx.com/fxml" fx:controller="com.aichatbot.controller.LoginController">
+    <VBox alignment="CENTER" spacing="20">
+        <Label text="AI Chatbot System" style="-fx-font-size: 28px; -fx-text-fill: white;"/>
+        <TextField fx:id="txtEmail" promptText="Email" prefWidth="300"/>
+        <PasswordField fx:id="txtPassword" promptText="Password" prefWidth="300"/>
+        <Button fx:id="btnLogin" text="Login" prefWidth="150" onAction="#handleLogin"/>
+        <Label fx:id="lblMessage" textFill="yellow"/>
+    </VBox>
+</StackPane>

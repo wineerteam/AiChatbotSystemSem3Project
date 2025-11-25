@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Chatbot Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="container">
+    <div class="logo">AI Chatbot</div>
+  </header>
+
+  <main class="container">
+    <section id="chat-section" class="card">
+      <h2>Chat with Bot</h2>
+      <div class="chat-window" id="chat-window"></div>
+      <form id="chat-form">
+        <input type="text" id="user-input" placeholder="Type your question..." required />
+        <button class="btn" type="submit">Send</button>
+      </form>
+    </section>
+
+    <section id="admin-section" class="card" style="margin-top:2rem;">
+      <h2>Admin Configuration</h2>
+      <form id="config-form">
+        <label for="welcome-msg">Welcome Message</label>
+        <input type="text" id="welcome-msg" name="welcomeMessage" placeholder="Enter welcome text" />
+        <button class="btn" type="submit">Update Config</button>
+      </form>
+      <hr />
+      <button class="btn" id="download-logs">Download Interaction Logs (JSON)</button>
+    </section>
+  </main>
+
+  <footer class="container">
+    © 2024 GUVI Geek Network Pvt. Ltd. All rights reserved.
+  </footer>
+
+  <script src="js/chat.js"></script>
+</body>
+</html>

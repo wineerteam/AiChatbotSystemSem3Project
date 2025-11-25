@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.aichatbot.controller.ChatController">
+    <top>
+        <Label fx:id="lblUserName" style="-fx-font-size: 20px; -fx-padding: 10;" />
+    </top>
+    <center>
+        <ScrollPane fitToWidth="true">
+            <VBox fx:id="chatBox" spacing="10" padding="15" />
+        </ScrollPane>
+    </center>
+    <bottom>
+        <HBox spacing="10" padding="10">
+            <TextField fx:id="txtInput" HBox.hgrow="ALWAYS" promptText="Type a message..." />
+            <Button fx:id="btnSend" text="Send" onAction="#handleSend" />
+        </HBox>
+    </bottom>
+</BorderPane>
